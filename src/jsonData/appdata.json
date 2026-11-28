@@ -219,6 +219,7 @@
     {
       "title": "watch",
       "price": 2999,
+      "currency": "INR",
       "description": "good",
       "category": "men's clothing",
       "image": "https://i.pinimg.com/736x/8d/d0/bd/8dd0bd1bf2694b8730fc1a05c48fbd4c.jpg",
@@ -231,6 +232,7 @@
     {
       "title": "Shoes",
       "price": 5000,
+      "currency": "INR",
       "description": "good",
       "category": "men's clothing",
       "image": "https://i.pinimg.com/736x/fb/4e/98/fb4e9808531fda1c2bfa88a1208821fd.jpg",
@@ -268,21 +270,37 @@
       "productId": "4",
       "title": "Mens Casual Slim Fit",
       "price": 15.99,
+      "currency": "USD",
       "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
       "quantity": 1,
-      "id": "7Saou1bj-5w"
+      "id": "pr_81ogRszU"
     },
     {
-      "productId": "2",
-      "id": "2bl-MT4sH6w"
-    },
-    {
-      "productId": "9",
-      "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0 ",
-      "price": 64,
-      "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png",
+      "productId": "5",
+      "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+      "price": 695,
+      "currency": "USD",
+      "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png",
       "quantity": 1,
-      "id": "hIpTld2z1l8"
+      "id": "XhHSLXNa3L0"
+    },
+    {
+      "productId": "8",
+      "title": "Pierced Owl Rose Gold Plated Stainless Steel Double",
+      "price": 10.99,
+      "currency": "USD",
+      "image": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_t.png",
+      "quantity": 1,
+      "id": "27ilBy2nqPI"
+    },
+    {
+      "productId": "12",
+      "title": "WD 4TB Gaming Drive Works with Playstation 4 Portable External Hard Drive",
+      "price": 114,
+      "currency": "USD",
+      "image": "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png",
+      "quantity": 1,
+      "id": "QGy9kU4is00"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

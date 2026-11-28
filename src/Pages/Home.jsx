@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { formatPriceInRupees } from '../utils/currency'
 
 const categories = [
   {
@@ -31,8 +32,8 @@ const products = [
   {
     name: 'Everyday Essential Hoodie',
     category: 'Relaxed fit · Oatmeal',
-    price: '$59.99',
-    oldPrice: '$74.99',
+    price: 59.99,
+    oldPrice: 74.99,
     badge: 'BESTSELLER',
     reviews: 128,
     image: 'photo-1556821840-3a63f95609a7',
@@ -40,8 +41,8 @@ const products = [
   {
     name: 'Air Motion Sneakers',
     category: 'Lightweight · Cloud white',
-    price: '$129.99',
-    oldPrice: '$159.99',
+    price: 129.99,
+    oldPrice: 159.99,
     badge: '−20%',
     reviews: 96,
     image: 'photo-1542291026-7eec264c27ff',
@@ -49,7 +50,7 @@ const products = [
   {
     name: 'Studio Wireless Headphones',
     category: 'Over-ear · Midnight',
-    price: '$89.99',
+    price: 89.99,
     oldPrice: '',
     badge: 'NEW',
     reviews: 74,
@@ -58,8 +59,8 @@ const products = [
   {
     name: 'Series 9 Smartwatch',
     category: 'Smart watch · Graphite',
-    price: '$199.99',
-    oldPrice: '$229.99',
+    price: 199.99,
+    oldPrice: 229.99,
     badge: '−13%',
     reviews: 53,
     image: 'photo-1523275335684-37898b6baf30',
@@ -67,7 +68,7 @@ const products = [
   {
     name: 'Daytrip Water Bottle',
     category: 'Insulated · Soft black',
-    price: '$24.99',
+    price: 24.99,
     oldPrice: '',
     badge: 'NEW',
     reviews: 42,
@@ -76,8 +77,8 @@ const products = [
   {
     name: 'Everyday Sunglasses',
     category: 'UV protection · Tortoise',
-    price: '$39.99',
-    oldPrice: '$49.99',
+    price: 39.99,
+    oldPrice: 49.99,
     badge: '−20%',
     reviews: 61,
     image: 'photo-1511499767150-a48a237f0083',
@@ -146,7 +147,7 @@ const Home = () => {
       <section className="shop-benefits" aria-label="Our shopping benefits">
         <div className="shop-benefit">
           <span className="shop-benefit-icon" aria-hidden="true">↗</span>
-          <span><strong>Free shipping</strong><small>On orders over $50</small></span>
+          <span><strong>Free shipping</strong><small>On orders over {formatPriceInRupees(50)}</small></span>
         </div>
         <div className="shop-benefit">
           <span className="shop-benefit-icon" aria-hidden="true">◇</span>
@@ -230,8 +231,8 @@ const Home = () => {
                   <small>({product.reviews})</small>
                 </div>
                 <div className="shop-product-price">
-                  <strong>{product.price}</strong>
-                  {product.oldPrice && <del>{product.oldPrice}</del>}
+                  <strong>{formatPriceInRupees(product.price)}</strong>
+                  {product.oldPrice && <del>{formatPriceInRupees(product.oldPrice)}</del>}
                 </div>
               </div>
             </article>

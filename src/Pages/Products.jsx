@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
+import { formatPriceInRupees } from '../utils/currency'
 
 const Products = () => {
   let [products,setProducts] = useState([])
@@ -40,7 +41,7 @@ const Products = () => {
 
       <section className='container' aria-label="Product collection">
         {products.map((elem)=>{
-          let {id,title,category,price,rating,image} = elem;
+          let {id,title,category,price,currency,rating,image} = elem;
           return(
             <article className='card' key={id}>
               <button
@@ -59,7 +60,7 @@ const Products = () => {
                 </div>
                 <div className='rating'>{rating?.count} reviews</div>
               </div>
-              <div className='price'><span>$</span>{Number(price).toFixed(2)}</div>
+              <div className='price'>{formatPriceInRupees(price, currency)}</div>
               <div className="btn">
                 <button type='button' onClick={()=>handleViewmorebtn(id)}>
                   View more <span aria-hidden="true">↗</span>

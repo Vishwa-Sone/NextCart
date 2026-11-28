@@ -49,6 +49,7 @@ const AddProducts = () => {
     try{
         let finalObjects = {
         ...formData,
+        currency: 'INR',
         price : Number(formData.price),
         rating : {
           rate : Number(formData.rating.rate),
@@ -109,7 +110,7 @@ const AddProducts = () => {
             </label>
 
             <label htmlFor="product-price">
-              Price
+              Price (₹)
               <input type='number' min="0" step="0.01" placeholder='0.00' onChange={handleInput}
               id="product-price"
               name="price"

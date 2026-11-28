@@ -65,18 +65,26 @@ const AddUser = () => {
 
 
   return (
-    <>
-     <div className="add-users">
+     <main className="add-users">
         <div className="add-users-header">
-          <h1>Add Users Details</h1>
-          <div className="close">
-            <button type="button" aria-label="Close" onClick={() => navigate('/adminportal/products')}>
-              ❌
-            </button>
+          <div>
+            <p className="add-users-eyebrow">Account management</p>
+            <h1>Add a user</h1>
+            <p className="add-users-intro">
+              Create an account and add the user's contact details to your workspace.
+            </p>
           </div>
+          <button
+            className="add-users-close"
+            type="button"
+            aria-label="Close and return to users"
+            onClick={() => navigate('/adminportal/users')}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
         
-        <div className="form-box">
+        <div className="add-users-form">
             <form onSubmit={handleSubmit}>
                 <label htmlFor="first-name">
                     First Name
@@ -120,12 +128,11 @@ const AddUser = () => {
                 </label>
 
                 <button type="submit">
-                    Add Users
+                    Add user <span aria-hidden="true">→</span>
                 </button>
             </form>
         </div>
-     </div>
-    </>
+     </main>
   )
 }
 

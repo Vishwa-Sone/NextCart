@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import './viewmore.css'
 import { toast } from 'react-toastify';
+import { formatPriceInRupees } from '../utils/currency'
 const ViewMore = () => {
     let params = useParams()
     const navigate = useNavigate()
@@ -23,7 +24,7 @@ const ViewMore = () => {
     useEffect(()=>{
       fetchSingleProduct()
     },[])
-    let {id,title,price,description,category,image,rating} = onePrdouct
+    let {id,title,price,currency,description,category,image,rating} = onePrdouct
       
     let handleDelete = async () => {
       let bool = window.confirm(`Do want to delete this product`)
@@ -48,7 +49,7 @@ const ViewMore = () => {
 
     let handleAddToCart = async () => {
       try{
-        await axios.post(`http://localhost:4000/carts`,{productId:id,title,price,image,quantity:1,})
+        await axios.post(`http://localhost:4000/carts`,{productId:id,title,price,currency:currency || 'USD',image,quantity:1,})
         toast.success(`${title}added to cart`)
       }catch{
         toast.error(`Could not add product to cart`)
@@ -82,7 +83,7 @@ const ViewMore = () => {
               <div className="count">{rating?.count}</div>
             </div>
           </div>
-          <div className="price">{Number(price).toFixed(2)}/-</div>
+          <div className="price">{formatPriceInRupees(price, currency)}</div>
           {bool ? 
           <button className="cart-btn" onClick={handleDelete}>Delete</button> : 
           <button className="cart-btn" onClick={handleAddToCart}>Add to cart</button>}

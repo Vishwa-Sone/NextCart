@@ -383,21 +383,16 @@
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
     color: #203125;
     text-decoration: none;
   }
 
-  .portal-brand-icon {
-    display: grid;
-    width: 40px;
-    height: 40px;
-    place-items: center;
-    border-radius: 11px;
-    background: #397b42;
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 800;
+  .portal-brand-logo {
+    display: block;
+    width: clamp(132px, 17vw, 180px);
+    height: 44px;
+    object-fit: contain;
   }
 
   .portal-brand-copy {
