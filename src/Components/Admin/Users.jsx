@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import './Users.css'
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -20,8 +20,6 @@ const Users = () => {
 
 
     },[])
-
-    console.log(users);
 
     let handledelete = async (userId, fnm) => {
         let bool = window.confirm(`Do you want to delete ${fnm}'s data `)
@@ -44,13 +42,17 @@ const Users = () => {
     <>
         <div className='users'>
             <div className="head">
-                <h1>User</h1>
-                <button type="button" onClick={()=>navigate('/adminportal/addusers')}>
-                    Add users
+                <div>
+                    <p className="users-eyebrow">Administration</p>
+                    <h1>User accounts</h1>
+                    <p className="users-intro">Manage account details and access from one place.</p>
+                </div>
+                <button className="users-add-button" type="button" onClick={()=>navigate('/adminportal/addusers')}>
+                    <span aria-hidden="true">+</span> Add user
                 </button>
             </div>
             <div className="display-user">
-                <table>
+                <table aria-label="User accounts">
                     <thead>
                         <tr>
                             <th>User Name </th>
@@ -60,6 +62,7 @@ const Users = () => {
                             <th>Place </th>
                             <th>Date of Birth </th>
                             <th>Age </th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -70,7 +73,7 @@ const Users = () => {
                         ) : users.map((elem, index) => {
                             let { id, firstname, lastname, contact, email,password, place, dateofbirth } = elem
                             return (
-                                <tr key={index}>
+                                <tr key={id || index}>
                                     <td>{firstname} {lastname}</td>
                                     <td>{contact}</td>
                                     <td>{email}</td>
@@ -80,8 +83,15 @@ const Users = () => {
                                     <td>{place}</td>
                                     <td>{dateofbirth}</td>
                                     <td>{new Date().getFullYear() - dateofbirth.slice(0, 4)} Years</td>
-                                    <td>
-                                        <DeleteIcon className='dlt' onClick={() => handledelete(id, firstname)} />
+                                    <td className="users-action-cell">
+                                        <button
+                                            className="users-delete-button"
+                                            type="button"
+                                            aria-label={`Delete ${firstname}'s account`}
+                                            onClick={() => handledelete(id, firstname)}
+                                        >
+                                            <DeleteIcon className='dlt' />
+                                        </button>
                                     </td>
 
                                 </tr>

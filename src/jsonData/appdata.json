@@ -263,5 +263,27 @@
       "id": "YW5eZy_Wkd8"
     }
   ],
+  "carts": [
+    {
+      "productId": "4",
+      "title": "Mens Casual Slim Fit",
+      "price": 15.99,
+      "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
+      "quantity": 1,
+      "id": "7Saou1bj-5w"
+    },
+    {
+      "productId": "2",
+      "id": "2bl-MT4sH6w"
+    },
+    {
+      "productId": "9",
+      "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0 ",
+      "price": 64,
+      "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png",
+      "quantity": 1,
+      "id": "hIpTld2z1l8"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

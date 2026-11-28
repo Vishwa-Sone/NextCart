@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const Products = () => {
   let [products,setProducts] = useState([])
@@ -16,47 +16,60 @@ const Products = () => {
 
   
   const navigate = useNavigate()
+  const location = useLocation()
+  const isAdmin = location.pathname.startsWith('/adminportal')
   let handleViewmorebtn = (id) => {
-    navigate(`/adminportal/viewmore/${id}`)
+    navigate(`${isAdmin ? '/adminportal' : '/usersportal'}/viewmore/${id}`)
     
   }
 
-
-  console.log(products)
   return (
     <>
-     <div className='products'>
-      <div className="head">
-        <h1>All Products</h1>
-        <button onClick={()=>navigate(`/adminportal/addproducts`)}>Add product</button>
+     <main className='products'>
+      <header className="head">
+        <div>
+          <p className="products-eyebrow">The NextCart collection</p>
+          <h1>Find your next favorite.</h1>
+        </div>
+        {isAdmin && (
+          <button type="button" onClick={()=>navigate('/adminportal/addproducts')}>
+            <span aria-hidden="true">+</span> Add product
+          </button>
+        )}
+      </header>
 
-      </div>
-      <div className='container'>
-        
+      <section className='container' aria-label="Product collection">
         {products.map((elem)=>{
           let {id,title,category,price,rating,image} = elem;
           return(
-            <div className='card'>
+            <article className='card' key={id}>
+              <button
+                className="products-image"
+                type="button"
+                onClick={()=>handleViewmorebtn(id)}
+                aria-label={`View ${title}`}
+              >
+                <img src={image} alt={title} loading="lazy" />
+              </button>
               <div className='category'>{category}</div>
-              <img src={image}></img>
-              <div className="title">{title}</div>
+              <h2 className="title">{title}</h2>
               <div className='box'>
-                <div className='rating'>{rating.rate}</div>
-                <div className='rating'>{rating.count}</div>
+                <div className='rating' aria-label={`${rating?.rate} out of 5 stars`}>
+                  ★ <strong>{rating?.rate}</strong>
+                </div>
+                <div className='rating'>{rating?.count} reviews</div>
               </div>
-              <div className='price'>{Number(price).toFixed(2)}/-</div>
+              <div className='price'><span>$</span>{Number(price).toFixed(2)}</div>
               <div className="btn">
-                <button type='submit' onClick={()=>handleViewmorebtn(id)}>
-                  View More
+                <button type='button' onClick={()=>handleViewmorebtn(id)}>
+                  View more <span aria-hidden="true">↗</span>
                 </button>
               </div>
-
-            </div>
+            </article>
           )
-
         })}
-      </div>
-     </div>
+      </section>
+     </main>
     </>
   )
 }

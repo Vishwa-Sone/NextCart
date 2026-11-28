@@ -1,7 +1,7 @@
 
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import './viewmore.css'
 import { toast } from 'react-toastify';
 const ViewMore = () => {
@@ -9,6 +9,11 @@ const ViewMore = () => {
     const navigate = useNavigate()
     let productId = params.id
     // alert(productId);
+
+    const locationObj = useLocation()
+    let bool = locationObj.pathname.startsWith(`/adminportal`)
+
+    
     let [onePrdouct,setOneProduct] = useState({})
     let fetchSingleProduct = async () => {
       let singleData = await axios.get(`http://localhost:4000/products/${productId}`)
@@ -31,13 +36,32 @@ const ViewMore = () => {
       }
 
     }
+
+    let handleClose = () =>{
+      if(bool){
+        navigate(`/adminportal/products`)
+      }else{
+        navigate(`/usersportal/products`)
+      }
+
+    }
+
+    let handleAddToCart = async () => {
+      try{
+        await axios.post(`http://localhost:4000/carts`,{productId:id,title,price,image,quantity:1,})
+        toast.success(`${title}added to cart`)
+      }catch{
+        toast.error(`Could not add product to cart`)
+      }
+
+    }
   return (
     <>
     <div className='viewmore'>
 
       <div className="card">
         <div className="close">
-          <button onClick={()=>navigate(`/adminportal/products`)}>
+          <button type="button" onClick={handleClose} aria-label="Close product details">
             ❌
 
           </button>
@@ -59,8 +83,9 @@ const ViewMore = () => {
             </div>
           </div>
           <div className="price">{Number(price).toFixed(2)}/-</div>
-
-          <button className="cart-btn" onClick={handleDelete}>Delete</button>
+          {bool ? 
+          <button className="cart-btn" onClick={handleDelete}>Delete</button> : 
+          <button className="cart-btn" onClick={handleAddToCart}>Add to cart</button>}
         </div>
       </div>
       

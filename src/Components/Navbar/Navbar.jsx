@@ -1,7 +1,11 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import AdminNavbar from '../Admin/AdminNavbar';
+import UsersNavbar from '../Users/UsersNavbar';
 
 const Navbar = () => {
+  const location = useLocation()
+  let path = location.pathname
+  let bool = path.startsWith(`/adminportal`)
   return (
     <>
       <div className='navbar'>
@@ -12,7 +16,10 @@ const Navbar = () => {
             <small>Management workspace</small>
           </span>
         </div>
-        <AdminNavbar/>
+        <>
+         {bool ? <AdminNavbar/> : <UsersNavbar/> }
+        </>
+
 
       </div>
     </>
